@@ -31,8 +31,7 @@ connector's own instructions and tool descriptions; this skill only sets the ord
    asks for that sample, or when the app is essentially that sample with only minor variation
    or addition: its screens and its stored data stay as they are, and the changes are small
    (texts, appearance, a field, an added screen). If screens would have to be removed or
-   reworked, or the data is organized differently, do not copy it. On this point follow this
-   skill, where the connector's instructions prefer a sample.
+   reworked, or the data is organized differently, do not copy it.
 5. Give the app its own look. Take structure from a sample, not appearance: CSS can be attached
    to each element, so the look can change freely while the function stays the same. If the
    user gave a look to follow (a brand, a web site, another app, a design file), follow it.
