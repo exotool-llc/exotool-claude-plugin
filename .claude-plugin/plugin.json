@@ -11,7 +11,7 @@
   "repository": "https://github.com/exotool-llc/exotool-claude-plugin",
   "license": "MIT",
   "keywords": ["secure pwa", "pwa", "progressive web app", "app builder", "full stack", "low code"],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.exotool.com/help/",
   "supportUrl": "https://www.exotool.com/help/",
   "privacyPolicyUrl": "https://www.exotool.com/page_privacy.php",
