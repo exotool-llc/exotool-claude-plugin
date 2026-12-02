@@ -1,10 +1,10 @@
 {
   "name": "exotool",
   "version": "1.0.0",
-  "description": "Build secure, full-stack PWAs (Progressive Web Apps) by describing them. Claude designs the screens, the logic, the server side and the stored data in your Exotool account, and every save updates a live preview.",
+  "description": "Build secure, full-stack PWAs (Progressive Web Apps) by describing them. Claude designs the screens, the logic and the stored data in your Exotool account, Exotool compiles them into the device side code and the server side code, and every save updates a live preview. On plans that include deployment, the complete code can be deployed to a host of your own.",
   "author": {
     "name": "Exotool, LLC",
-    "email": "info@exotool.com",
+    "email": "support@exotool.com",
     "url": "https://www.exotool.com/"
   },
   "homepage": "https://www.exotool.com/",

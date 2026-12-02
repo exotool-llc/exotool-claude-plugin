@@ -2,21 +2,26 @@
 
 Exotool is a PWA builder. With this plugin you describe the app you want, and Claude builds it
 in your Exotool account as a secure, full-stack Progressive Web App (PWA): the screens, the
-behavior behind them, the server side and the stored data. Each save compiles the app and
-updates a live preview that you can open on a phone or a computer, and install like a native app.
+logic behind them and the stored data. Exotool compiles that one design into the device side
+code, the server side code and the communication between them. Each save updates a live preview
+that you can open on a phone or a computer using a URL, and install like a native app. On plans
+that include deployment, you can deploy the complete code to a host of your choice.
 
-Everything Claude builds is an ordinary Exotool app. You can open it in the Exotool editor, read
-it as a visual diagram and change it yourself at any time.
+You can also open it in the Exotool editor as a visual diagram and change it yourself at any time.
 
 ## What you can ask for
 
-- "Build me a PWA that keeps a list of my customers and their orders."
+For example: "Build me a PWA that keeps a list of my customers and their orders."
+
+You can ask Claude to:
+
 - Create a new app, or start from one of Exotool's sample apps.
-- Add or change pages, forms, lists, navigation and the logic behind them.
+- Add or change pages, forms, lists, navigation and their appearance and behavior.
 - Check a design for compiler errors and have them corrected.
-- Get the preview link of an app, or the link that opens it in the Exotool editor.
+- Get a preview link of an app, or a link that opens it in the Exotool editor.
 - Upload the app's icon, background, images and files.
-- Attach your existing resources (a database, mail, payment or web-server account) to an app.
+- Attach your existing resources (a database, mail server, payment or web-server account) to an
+  app.
 
 ## What is in the plugin
 
@@ -30,20 +35,38 @@ The plugin runs no code on your computer.
 1. Install the plugin. In Claude Code:
 
    ```
-   /plugin install exotool --marketplace exotool-llc/exotool-claude-plugin
+   /plugin marketplace add exotool-llc/exotool-claude-plugin
+   /plugin install exotool@exotool
    ```
-2. Connect Exotool: in Claude, on the plugin's Connectors tab; in Claude Code, with `/mcp`.
+2. Connect Exotool: in Claude, connect the Exotool connector when the plugin asks for it; in
+   Claude Code, with `/mcp`.
 3. Sign in with your Exotool account on Exotool's own sign-in page. If you have none, you can
-   create one there. Any account, including a free one, can use the plugin.
+   create one there. The plugin works with every Exotool plan.
 4. Ask Claude for an app.
+
+## One design, device and server
+
+- The app's logic is written once. Neither you nor Claude says what runs on the device and
+  what runs on the server: Exotool decides that when it compiles the app, and generates the
+  communication between the two.
+- Data stays on the server by default. It goes to the device only when the device needs it,
+  or when the design explicitly says so.
+
+## Your code, on your own host
+
+The app is not tied to Exotool's hosting. From the Exotool editor you can deploy the complete
+code of the app, device side and server side, to a host of your own: by FTP or SFTP, to a
+Subversion or GitHub repository, or as a zip file to download. An ordinary web host with PHP
+is enough. Deployment is included in some Exotool plans.
 
 ## A secure PWA
 
-- Users of your app sign in, and your app's data is kept on the server side.
+- Users of your app can sign in, and your app's data is kept on the server side.
 - Protected values, such as API keys and passwords of your resources, stay on the server side.
   Claude can see that a resource exists and attach it to an app; it cannot read or write its
   credentials.
-- Photos and files are shared through secure public links.
+- A photo or file can be passed to someone outside the app by a public link: it opens that one
+  file, is signed so that it cannot be altered, and expires.
 - You sign in to Exotool on Exotool's own page. Claude never sees your password.
 - Claude works only in your own projects. Sample projects can be read and copied, never changed.
 - Every save first backs up the design it replaces, and the last save can be undone.

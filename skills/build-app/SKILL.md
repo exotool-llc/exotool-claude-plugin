@@ -1,13 +1,14 @@
 ---
 name: build-app
-description: Build or change an Exotool PWA (a secure, full-stack Progressive Web App with its own server side and stored data) in the user's Exotool account, and give the user its live preview link. Use when the user asks to build a PWA, a progressive web app, a web app or a mobile app with Exotool, or to create, change, check or preview an Exotool project.
+description: "Build or change an Exotool PWA (a secure, full-stack Progressive Web App: Exotool generates its device side code and server side code from one design) in the user's Exotool account, and give the user its live preview link. Use when the user asks to build a PWA, a progressive web app, a web app or a mobile app with Exotool, or to create, change, check or preview an Exotool project."
 ---
 
 # Building an Exotool PWA
 
-Exotool compiles a visual design into a secure, full-stack Progressive Web App (PWA): the device
-side, the server side and the stored data. The design is a JSON diagram that the Exotool tools
-load, change and save. Saving compiles the app and updates its live preview.
+Exotool compiles a visual design into a secure, full-stack Progressive Web App (PWA): one
+design becomes the device side code, the server side code and the communication between them.
+The design is a JSON diagram that the Exotool tools load, change and save. Saving compiles the
+app and updates its live preview.
 
 The Exotool connector carries the rules for building, and it keeps them current. Follow the
 connector's own instructions and tool descriptions; this skill only sets the order of work.
@@ -19,23 +20,46 @@ connector's own instructions and tool descriptions; this skill only sets the ord
    created in this conversation, ask the user.
 3. Decide from the request what the app needs: its screens, what it keeps, what each action
    does. Build exactly that out of Exotool: screens are elements, logic is activities in the
-   Exotool language, data is kept in cloud objects and cloud sets.
-4. Start from a copy of a sample when one is close (`exotool_get_example` lists them,
-   `exotool_copy_project` copies one), and otherwise from `exotool_create_project`.
-5. Keep the `revision` that `exotool_get_diagram` returns and pass it back with every save,
+   Exotool language, data is kept in cloud objects and cloud sets. Activities do not have to
+   specify where code runs: Exotool decides what runs on the device and what on the server.
+   Leave that to Exotool unless the app needs otherwise.
+4. Design the app for the request; do not shape it after a sample. Start a new app with
+   `exotool_create_project`. Use the samples and the user's other projects as sources:
+   read how an element or a flow is made there (`exotool_get_example`, `exotool_search_parts`),
+   and bring over a screen or flow that fits with `exotool_extract_part` and
+   `exotool_insert_part`. Copy a whole sample with `exotool_copy_project` only when the user
+   asks for that sample, or when the app is essentially that sample with only minor variation
+   or addition: its screens and its stored data stay as they are, and the changes are small
+   (texts, appearance, a field, an added screen). If screens would have to be removed or
+   reworked, or the data is organized differently, do not copy it. On this point follow this
+   skill, where the connector's instructions prefer a sample.
+5. Give the app its own look. Take structure from a sample, not appearance: CSS can be attached
+   to each element, so the look can change freely while the function stays the same. If the
+   user gave a look to follow (a brand, a web site, another app, a design file), follow it.
+   Otherwise do not hold the build up to ask about it; if you are asking the user other
+   questions anyway, ask about the look as well. Choose colors, type and spacing that suit the
+   app's purpose and its users, and keep them consistent across the screens. When you report,
+   say in a sentence what look you chose and that the user can ask for a different one.
+6. Keep the `revision` that `exotool_get_diagram` returns and pass it back with every save,
    patch and undo. Make a small change with `exotool_patch_diagram`; send the whole diagram
    with `exotool_save` only for a large change or a new app.
-6. Read the result of each save. Correct compiler errors with a patch, or put the previous
+7. Read the result of each save. Correct compiler errors with a patch, or put the previous
    design back with `exotool_undo_diagram`.
-7. Before you report, check what you changed (`exotool_get_build_errors`,
+8. Before you report, check what you changed (`exotool_get_build_errors`,
    `exotool_get_runtime_log`), and say which features you saw working and which you did not try.
-8. Give the user the address from `exotool_get_preview_url`, so that they can open the app on a
+9. Give the user the address from `exotool_get_preview_url`, so that they can open the app on a
    phone or a computer and install it.
 
-Resources (a database, mail, payment or web-server account) hold secrets: they are created and
-changed only in the Exotool editor, and projects are deleted only there. Give the user the
-address from `exotool_get_editor_url` for those.
+Resources hold the secrets of the outside services an app uses: a database, a mail server
+account, a payment account, an SMS account, a maps key, a web-server account, or an "Other"
+resource for any other service (for example an API account), with fields the user names. When
+an app needs a key or a password of an outside service, never write it into the design: ask the
+user to make a resource for it, and attach it with `exotool_set_project_resources`. Resources
+are created and changed only in the Exotool editor, and projects are deleted only there.
+Deploying an app to a host of the user's choice is also done only in the editor, in its Deploy
+dialog, on plans that include deployment. Give the user the address from
+`exotool_get_editor_url` for those.
 
 If the Exotool tools are missing, the connector is not connected yet: ask the user to connect
-Exotool (the plugin's Connectors tab in Claude, or `/mcp` in Claude Code) and to sign in with
-their Exotool account.
+Exotool (in Claude, the connector that comes with this plugin; in Claude Code, `/mcp`) and to
+sign in with their Exotool account.

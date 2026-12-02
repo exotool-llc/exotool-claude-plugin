@@ -3,7 +3,7 @@
   "description": "Exotool's plugin for Claude: build secure, full-stack PWAs (Progressive Web Apps) by describing them.",
   "owner": {
     "name": "Exotool, LLC",
-    "email": "info@exotool.com"
+    "email": "support@exotool.com"
   },
   "plugins": [
     {
