@@ -20,8 +20,8 @@ You can ask Claude to:
 - Check a design for compiler errors and have them corrected.
 - Get a preview link of an app, or a link that opens it in the Exotool editor.
 - Upload the app's icon, background, images and files.
-- Attach your existing resources (a database, mail server, payment or web-server account) to an
-  app.
+- Attach your existing resources (a database, mail server, payment, SMS, maps or web-server
+  account, or any other service) to an app.
 
 ## What is in the plugin
 
