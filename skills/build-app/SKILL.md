@@ -38,8 +38,10 @@ connector's own instructions and tool descriptions; this skill only sets the ord
    user gave a look to follow (a brand, a web site, another app, a design file), follow it.
    Otherwise do not hold the build up to ask about it; if you are asking the user other
    questions anyway, ask about the look as well. Choose colors, type and spacing that suit the
-   app's purpose and its users, and keep them consistent across the screens. When you report,
-   say in a sentence what look you chose and that the user can ask for a different one.
+   app's purpose and its users, and keep them consistent across the screens. When you color a
+   button, a bar or a card, set the color of the text and links inside it too, and style every
+   button of the same kind the same way. When you report, say in a sentence what look you chose
+   and that the user can ask for a different one.
 6. Keep the `revision` that `exotool_get_diagram` returns and pass it back with every save,
    patch and undo. Make a small change with `exotool_patch_diagram`; send the whole diagram
    with `exotool_save` only for a large change or a new app.
@@ -59,6 +61,10 @@ are created and changed only in the Exotool editor, and projects are deleted onl
 Deploying an app to a host of the user's choice is also done only in the editor, in its Deploy
 dialog, on plans that include deployment. Give the user the address from
 `exotool_get_editor_url` for those.
+
+If Exotool refuses a step (a plan limit, a missing resource, a permission), tell the user what
+was refused and what they can do in Exotool. Do not build the app some other way, outside
+Exotool, unless the user asks for that.
 
 If the Exotool tools are missing, the connector is not connected yet: ask the user to connect
 Exotool (in Claude, the connector that comes with this plugin; in Claude Code, `/mcp`) and to
