@@ -73,6 +73,12 @@ is enough. Deployment is included in some Exotool plans.
 - If you changed the design in the editor meanwhile, a save is refused and nothing is written.
 - Projects are deleted only in the Exotool editor.
 
+## Data
+
+The plugin runs no code on your computer. Claude sends your app designs and the files you ask it
+to upload to your Exotool account through the Exotool connector (`mcp.ops.exotool.com`). Nothing
+is sent to any other service.
+
 ## Help
 
 - Documentation: https://www.exotool.com/help/
