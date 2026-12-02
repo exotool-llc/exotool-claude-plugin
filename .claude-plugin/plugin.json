@@ -1,0 +1,19 @@
+{
+  "name": "exotool",
+  "version": "1.0.0",
+  "description": "Build secure, full-stack PWAs (Progressive Web Apps) by describing them. Claude designs the screens, the logic, the server side and the stored data in your Exotool account, and every save updates a live preview.",
+  "author": {
+    "name": "Exotool, LLC",
+    "email": "info@exotool.com",
+    "url": "https://www.exotool.com/"
+  },
+  "homepage": "https://www.exotool.com/",
+  "repository": "https://github.com/exotool-llc/exotool-claude-plugin",
+  "license": "MIT",
+  "keywords": ["secure pwa", "pwa", "progressive web app", "app builder", "full stack", "low code"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://www.exotool.com/help/",
+  "supportUrl": "https://www.exotool.com/help/",
+  "privacyPolicyUrl": "https://www.exotool.com/page_privacy.php",
+  "termsOfServiceUrl": "https://www.exotool.com/page_terms.php"
+}
