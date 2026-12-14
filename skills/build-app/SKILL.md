@@ -23,8 +23,8 @@ words but with every point:
 - Exotool needs one more step: connecting the Exotool connector and signing in.
 - In the Claude app: Settings > Plugins > exotool, then connect exotool in the Connectors row.
   In Claude Code in a terminal: type `/mcp`, choose exotool, and authenticate.
-- That opens Exotool's own sign-in page. With no Exotool account yet, a free one can be
-  created on that page; the plugin works on every plan.
+- That opens Exotool's own sign-in page. With no Exotool account yet, you can sign up for
+  one on that page; the plugin works on every plan.
 - After that, start a new conversation and ask again.
 
 Then stop and wait for the user.
