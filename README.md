@@ -38,8 +38,8 @@ The plugin runs no code on your computer.
    /plugin marketplace add exotool-llc/exotool-claude-plugin
    /plugin install exotool@exotool
    ```
-2. Connect Exotool: in Claude, connect the Exotool connector when the plugin asks for it; in
-   Claude Code, with `/mcp`.
+2. Connect Exotool: in the Claude app, Settings > Plugins > exotool, then connect exotool in
+   the Connectors row; in Claude Code, with `/mcp`. Adding the plugin does not connect it.
 3. Sign in with your Exotool account on Exotool's own sign-in page. If you have none, you can
    create one there. The plugin works with every Exotool plan.
 4. Ask Claude for an app.

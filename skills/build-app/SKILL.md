@@ -1,6 +1,6 @@
 ---
 name: build-app
-description: "Build or change an Exotool PWA (a secure, full-stack Progressive Web App: Exotool generates its device side code and server side code from one design) in the user's Exotool account, and give the user its live preview link. Use when the user asks to build a PWA, a progressive web app, a web app or a mobile app with Exotool, or to create, change, check or preview an Exotool project."
+description: "Build or change an Exotool PWA (a secure, full-stack Progressive Web App: Exotool generates its device side code and server side code from one design) in the user's Exotool account, and give the user its live preview link. Use when the user asks to build a PWA, a progressive web app, a web app or a mobile app with Exotool, or to create, change, check or preview an Exotool project. Also use when the user asks how to set up or connect Exotool."
 ---
 
 # Building an Exotool PWA
@@ -12,6 +12,24 @@ app and updates its live preview.
 
 The Exotool connector carries the rules for building, and it keeps them current. Follow the
 connector's own instructions and tool descriptions; this skill only sets the order of work.
+
+## First: is Exotool connected?
+
+If you have no Exotool tools (no `exotool_list_projects`), the connector that comes with this
+plugin is not connected. Adding the plugin does not connect it. Do not try to build the app
+another way, and do not only say that the tools are missing. Tell the user this, in your own
+words but with every point:
+
+- Exotool needs one more step: connecting the Exotool connector and signing in.
+- In the Claude app: Settings > Plugins > exotool, then connect exotool in the Connectors row.
+  In Claude Code in a terminal: type `/mcp`, choose exotool, and authenticate.
+- That opens Exotool's own sign-in page. With no Exotool account yet, a free one can be
+  created on that page; the plugin works on every plan.
+- After that, start a new conversation and ask again.
+
+Then stop and wait for the user.
+
+## Order of work
 
 1. The diagram format and the Exotool language are Exotool's own. Do not guess them: before a
    step, read the reference the connector names for it with `exotool_docs` (`diagrams`,
@@ -64,7 +82,3 @@ dialog, on plans that include deployment. Give the user the address from
 If Exotool refuses a step (a plan limit, a missing resource, a permission), tell the user what
 was refused and what they can do in Exotool. Do not build the app some other way, outside
 Exotool, unless the user asks for that.
-
-If the Exotool tools are missing, the connector is not connected yet: ask the user to connect
-Exotool (in Claude, the connector that comes with this plugin; in Claude Code, `/mcp`) and to
-sign in with their Exotool account.
