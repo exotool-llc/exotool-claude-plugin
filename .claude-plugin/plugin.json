@@ -1,6 +1,6 @@
 {
   "name": "exotool",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Build secure, full-stack PWAs (Progressive Web Apps) by describing them. To start, connect the Exotool connector that comes with this plugin and sign in; if you have no Exotool account, you can sign up for one on the sign-in page. Claude designs the screens, the logic and the stored data in your Exotool account, Exotool compiles them into the device side code and the server side code, and every save updates a live preview. On plans that include deployment, the complete code can be deployed to a host of your own.",
   "author": {
     "name": "Exotool, LLC",

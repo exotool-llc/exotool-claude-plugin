@@ -27,6 +27,8 @@ You can ask Claude to:
 
 - The **Exotool connector**, a remote MCP server at `https://mcp.ops.exotool.com/mcp`.
 - The **build-app** skill, which tells Claude how to go about building an Exotool PWA.
+- 18 skills for common kinds of app, such as project-tracker, order-taking,
+  spreadsheet-to-app and claude-artifact-to-app. Each asks a few questions first, then builds.
 
 The plugin runs no code on your computer.
 
